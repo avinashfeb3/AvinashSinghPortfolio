@@ -402,6 +402,36 @@ export const SKILLS: SkillItem[] = [
     featured: true,
   },
 
+  // DevOps & Hosting
+  {
+    name: "AWS",
+    level: 65,
+    category: "devops",
+    experience: "1 yr",
+    featured: false,
+  },
+  {
+    name: "Hostinger",
+    level: 80,
+    category: "devops",
+    experience: "2 yrs",
+    featured: false,
+  },
+  {
+    name: "cPanel",
+    level: 82,
+    category: "devops",
+    experience: "3 yrs",
+    featured: false,
+  },
+  {
+    name: "FileZilla (FTP)",
+    level: 85,
+    category: "devops",
+    experience: "3 yrs",
+    featured: false,
+  },
+
   // Tools & Testing
   {
     name: "Git",

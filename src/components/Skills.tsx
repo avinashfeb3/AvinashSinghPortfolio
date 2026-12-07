@@ -11,6 +11,7 @@ import {
   Wrench,
   Layers,
   Cpu,
+  Cloud,
 } from "lucide-react";
 
 if (typeof window !== "undefined") {
@@ -21,7 +22,14 @@ interface SkillsProps {
   isMuted?: boolean;
 }
 
-type CategoryType = "all" | "frontend" | "backend" | "tools";
+type CategoryType = "all" | "frontend" | "backend" | "devops" | "tools";
+
+const CATEGORY_LABELS: Record<string, string> = {
+  frontend: "Frontend",
+  backend: "Backend",
+  devops: "DevOps & Hosting",
+  tools: "Tools & Testing",
+};
 
 export default function Skills({ isMuted = false }: SkillsProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -32,6 +40,7 @@ export default function Skills({ isMuted = false }: SkillsProps) {
     { id: "all", label: "All Technologies", icon: Layers },
     { id: "frontend", label: "Frontend & Motion", icon: Code2 },
     { id: "backend", label: "Backend & Databases", icon: Database },
+    { id: "devops", label: "DevOps & Hosting", icon: Cloud },
     { id: "tools", label: "Tools & Testing", icon: Wrench },
   ];
 
@@ -140,7 +149,7 @@ export default function Skills({ isMuted = false }: SkillsProps) {
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1 font-mono">
-                  <span className="capitalize">{skill.category}</span>
+                  <span>{CATEGORY_LABELS[skill.category] ?? skill.category}</span>
                 </div>
               </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { PERSONAL_INFO, PROJECTS, STATS } from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
@@ -59,11 +59,10 @@ export default function Hero({
     return () => clearInterval(interval);
   }, []);
 
-  // Entrance GSAP timeline
-  useEffect(() => {
+  // Entrance GSAP timeline (useLayoutEffect prevents initial flash/overlap on load)
+  const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+  useIsomorphicLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
       const elements = [
         badgeRef.current,
         titleRef.current,
@@ -73,64 +72,38 @@ export default function Hero({
         ...(statsRef.current ? Array.from(statsRef.current.children) : []),
       ].filter((element): element is Element => element !== null);
 
-      gsap.set(elements, { autoAlpha: 0 });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(elements, { clearProps: "opacity,visibility,transform" });
+        return;
+      }
+
+      gsap.set(badgeRef.current, { autoAlpha: 0, y: -16 });
+      gsap.set(titleRef.current, { autoAlpha: 0, y: 24 });
+      gsap.set(roleRef.current, { autoAlpha: 0, y: 12 });
+      gsap.set(descRef.current, { autoAlpha: 0, y: 20 });
+      gsap.set(ctaRef.current?.children || [], { autoAlpha: 0, y: 16 });
+      gsap.set(statsRef.current?.children || [], { autoAlpha: 0, y: 20 });
 
       const tl = gsap.timeline({
         defaults: { ease: "power3.out" },
-        onComplete: () => gsap.set(elements, { clearProps: "opacity,visibility,transform" }),
+        onComplete: () => {
+          elements.forEach((el) => el.classList.remove("opacity-0"));
+          gsap.set(elements, { clearProps: "opacity,visibility,transform" });
+        },
       });
 
-      tl.to(badgeRef.current, {
-        y: -30,
-        autoAlpha: 1,
-        duration: 0.8,
-        delay: 0.2,
-      })
-        .to(
-          titleRef.current,
-          {
-            y: 40,
-            autoAlpha: 1,
-            duration: 1,
-          },
-          "-=0.5",
-        )
-        .to(
-          roleRef.current,
-          {
-            scale: 0.95,
-            autoAlpha: 1,
-            duration: 0.6,
-          },
-          "-=0.6",
-        )
-        .to(
-          descRef.current,
-          {
-            y: 30,
-            autoAlpha: 1,
-            duration: 0.8,
-          },
-          "-=0.4",
-        )
+      tl.to(badgeRef.current, { autoAlpha: 1, y: 0, duration: 0.8, delay: 0.2 })
+        .to(titleRef.current, { autoAlpha: 1, y: 0, duration: 1 }, "-=0.5")
+        .to(roleRef.current, { autoAlpha: 1, y: 0, duration: 0.6 }, "-=0.6")
+        .to(descRef.current, { autoAlpha: 1, y: 0, duration: 0.8 }, "-=0.4")
         .to(
           ctaRef.current?.children || [],
-          {
-            y: 20,
-            autoAlpha: 1,
-            duration: 0.6,
-            stagger: 0.1,
-          },
+          { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1 },
           "-=0.4",
         )
         .to(
           statsRef.current?.children || [],
-          {
-            y: 30,
-            autoAlpha: 1,
-            duration: 0.7,
-            stagger: 0.12,
-          },
+          { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.12 },
           "-=0.3",
         );
     }, containerRef);

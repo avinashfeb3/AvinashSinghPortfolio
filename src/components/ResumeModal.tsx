@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { PERSONAL_INFO, EXPERIENCES, RESUME_DATA } from "../data/portfolio-data";
+import { PERSONAL_INFO, EXPERIENCES, RESUME_DATA, SKILLS } from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
 import {
   X,
@@ -12,6 +12,7 @@ import {
   GraduationCap,
   Award,
   Printer,
+  Wrench,
 } from "lucide-react";
 
 interface ResumeModalProps {
@@ -42,55 +43,184 @@ export default function ResumeModal({ isOpen, onClose, isMuted = false }: Resume
     window.print();
   };
 
+  const skillsByCategory = [
+    { label: "Frontend", category: "frontend" as const },
+    { label: "Backend", category: "backend" as const },
+    { label: "Databases", category: "database" as const },
+    { label: "DevOps & Hosting", category: "devops" as const },
+    { label: "Tools & Testing", category: "tools" as const },
+  ]
+    .map((group) => ({
+      ...group,
+      items: SKILLS.filter((s) => s.category === group.category).map((s) => s.name),
+    }))
+    .filter((group) => group.items.length > 0);
+
   const handleDownload = () => {
     playSound("success", isMuted);
-    // Generate text/markdown formatted resume blob for instant real download
-    const resumeText = `# ${PERSONAL_INFO.name}
-${PERSONAL_INFO.title}
-Email: ${PERSONAL_INFO.email} | Location: ${PERSONAL_INFO.location}
-Portfolio: https://avinashsingh.dev | GitHub: ${PERSONAL_INFO.github}
 
-## SUMMARY
-${RESUME_DATA.summary}
+    const escapeHtml = (value: string) =>
+      value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
-## WORK EXPERIENCE
-${EXPERIENCES.filter((e) => e.employmentType !== "Education")
-  .map(
-    (exp) => `### ${exp.role} - ${exp.company} [${exp.employmentType || "Work Experience"}]
-Period: ${exp.period} | Location: ${exp.location} | Type: ${exp.employmentType || "Full-Time"}
-${exp.description}
-Key Achievements:
-${exp.achievements.map((a) => ` - ${a}`).join("\n")}
-Technologies: ${exp.skills.join(", ")}
-`
-  )
-  .join("\n")}
+    const skillsHtml = skillsByCategory
+      .map(
+        (group) => `
+          <div class="skill-group">
+            <div class="skill-label">${escapeHtml(group.label)}</div>
+            <div class="tags">${group.items
+              .map((item) => `<span class="tag">${escapeHtml(item)}</span>`)
+              .join("")}</div>
+          </div>`
+      )
+      .join("");
 
-## EDUCATION
-${RESUME_DATA.education
-  .map(
-    (edu) => `### ${edu.degree}
-${edu.institution} (${edu.period})
-Grade: ${edu.grade}
-${edu.highlights.map((h) => ` - ${h}`).join("\n")}
-`
-  )
-  .join("\n")}
+    const experienceHtml = EXPERIENCES.filter((e) => e.employmentType !== "Education")
+      .map(
+        (exp) => `
+          <div class="item">
+            <div class="item-head">
+              <div>
+                <div class="item-title">${escapeHtml(exp.role)}</div>
+                <div class="item-sub">${escapeHtml(exp.company)} · ${escapeHtml(exp.location)}${exp.employmentType ? ` · ${escapeHtml(exp.employmentType)}` : ""}</div>
+              </div>
+              <div class="item-period">${escapeHtml(exp.period)}</div>
+            </div>
+            <p class="muted">${escapeHtml(exp.description)}</p>
+            <ul>${exp.achievements.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul>
+            <div class="tags">${exp.skills.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("")}</div>
+          </div>`
+      )
+      .join("");
 
-## CERTIFICATIONS
-${RESUME_DATA.certifications
-  .map((c) => ` - ${c.name} (${c.issuer}, ${c.date})`)
-  .join("\n")}
-`;
+    const educationHtml = RESUME_DATA.education
+      .map(
+        (edu) => `
+          <div class="item">
+            <div class="item-head">
+              <div>
+                <div class="item-title">${escapeHtml(edu.degree)}</div>
+                <div class="item-sub">${escapeHtml(edu.institution)}</div>
+              </div>
+              <div class="item-period">${escapeHtml(edu.period)}</div>
+            </div>
+            <div class="muted">Grade: ${escapeHtml(edu.grade)}</div>
+            <ul>${edu.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
+          </div>`
+      )
+      .join("");
 
-    const blob = new Blob([resumeText], { type: "text/markdown;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", "Avinash_Singh_Resume.md");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const certHtml = RESUME_DATA.certifications
+      .map(
+        (c) =>
+          `<li><strong>${escapeHtml(c.name)}</strong> <span class="muted">— ${escapeHtml(c.issuer)} (${escapeHtml(c.date)})</span></li>`
+      )
+      .join("");
+
+    const html = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(PERSONAL_INFO.name)} - Resume</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #0f172a; line-height: 1.45; font-size: 11pt; }
+    h1 { margin: 0; font-size: 24pt; letter-spacing: 0.2px; }
+    h2 { margin: 18px 0 8px; font-size: 11pt; text-transform: uppercase; letter-spacing: 1.2px; color: #0e7490; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+    p { margin: 6px 0; }
+    ul { margin: 6px 0 0 18px; padding: 0; }
+    li { margin: 3px 0; }
+    .top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; border-bottom: 2px solid #0e7490; padding-bottom: 10px; }
+    .title { color: #0e7490; font-weight: 600; margin-top: 4px; }
+    .contact { text-align: right; font-size: 9.5pt; color: #334155; }
+    .contact div { margin: 2px 0; }
+    .muted { color: #475569; }
+    .item { margin: 10px 0 14px; }
+    .item-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .item-title { font-weight: 700; font-size: 11.5pt; }
+    .item-sub { color: #334155; font-size: 9.5pt; margin-top: 2px; }
+    .item-period { color: #0e7490; font-size: 9.5pt; white-space: nowrap; font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #ecfeff; color: #155e75; border: 1px solid #a5f3fc; font-size: 8.5pt; }
+    .skill-group { margin: 8px 0; }
+    .skill-label { font-weight: 700; font-size: 9.5pt; margin-bottom: 4px; color: #1e293b; }
+    .summary { margin-top: 10px; color: #334155; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>${escapeHtml(PERSONAL_INFO.name)}</h1>
+      <div class="title">${escapeHtml(PERSONAL_INFO.title)}</div>
+    </div>
+    <div class="contact">
+      <div>${escapeHtml(PERSONAL_INFO.email)}</div>
+      <div>${escapeHtml(PERSONAL_INFO.phone)}</div>
+      <div>${escapeHtml(PERSONAL_INFO.location)}</div>
+      <div>${escapeHtml(PERSONAL_INFO.github)}</div>
+      <div>${escapeHtml(PERSONAL_INFO.linkedin)}</div>
+    </div>
+  </div>
+
+  <p class="summary">${escapeHtml(RESUME_DATA.summary)}</p>
+
+  <h2>Skills</h2>
+  ${skillsHtml}
+
+  <h2>Professional Experience</h2>
+  ${experienceHtml}
+
+  <h2>Education</h2>
+  ${educationHtml}
+
+  <h2>Certifications</h2>
+  <ul>${certHtml}</ul>
+</body>
+</html>`;
+
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    iframe.setAttribute("aria-hidden", "true");
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document;
+    if (!doc) {
+      document.body.removeChild(iframe);
+      return;
+    }
+
+    doc.open();
+    doc.write(html);
+    doc.close();
+
+    const cleanup = () => {
+      if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+    };
+
+    // Give the browser a moment to lay out before printing.
+    setTimeout(() => {
+      const win = iframe.contentWindow;
+      if (!win) {
+        cleanup();
+        return;
+      }
+      win.focus();
+      win.onafterprint = cleanup;
+      win.print();
+      // Fallback cleanup in case onafterprint doesn't fire.
+      setTimeout(cleanup, 1500);
+    }, 250);
   };
 
   return (
@@ -236,6 +366,34 @@ ${RESUME_DATA.certifications
                         className="px-2 py-0.5 text-[10px] font-mono rounded bg-slate-800 text-slate-300"
                       >
                         {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Skills */}
+          <div>
+            <h2 className="text-sm font-mono uppercase tracking-wider text-cyan-400 mb-4 flex items-center gap-2">
+              <Wrench className="w-4 h-4" />
+              Skills
+            </h2>
+            <div className="space-y-4">
+              {skillsByCategory.map((group) => (
+                <div
+                  key={group.category}
+                  className="p-4 rounded-2xl bg-slate-900/50 border border-white/[0.06]"
+                >
+                  <div className="text-xs font-semibold text-white mb-2">{group.label}</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-2.5 py-1 text-[10px] sm:text-[11px] font-mono rounded-lg bg-slate-800/80 text-slate-300 border border-white/[0.05]"
+                      >
+                        {skill}
                       </span>
                     ))}
                   </div>

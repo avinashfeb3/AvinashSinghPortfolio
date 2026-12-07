@@ -13,6 +13,7 @@ import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import ResumeModal from "../components/ResumeModal";
 import InteractiveTerminal from "../components/InteractiveTerminal";
+import Preloader from "../components/Preloader";
 
 // Dynamically import browser-only canvas and cursor components to prevent SSR hydration mismatch
 const CustomCursor = dynamic(() => import("../components/CustomCursor"), {
@@ -53,6 +54,8 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-[#090a0f] text-slate-100 selection:bg-cyan-500 selection:text-black overflow-x-hidden w-full">
+      {mounted && <Preloader />}
+
       {/* Browser-only interactive elements */}
       {mounted && (
         <>
