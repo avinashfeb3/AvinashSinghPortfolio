@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
-import { PERSONAL_INFO, PROJECTS, SKILLS, EXPERIENCES } from "../data/portfolio-data";
+import { PERSONAL_INFO, VISIBLE_PROJECTS, SKILLS, EXPERIENCES } from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
 import {
   X,
@@ -145,7 +145,7 @@ export default function InteractiveTerminal({
         output = (
           <div className="text-xs space-y-1.5">
             <p className="text-cyan-400 font-bold">Showcase Applications:</p>
-            {PROJECTS.map((p) => (
+            {VISIBLE_PROJECTS.map((p) => (
               <div key={p.id} className="text-slate-300">
                 <span className="text-white font-bold">{p.title}</span> —{" "}
                 <span className="text-slate-400">{p.tagline}</span>

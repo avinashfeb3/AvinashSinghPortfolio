@@ -118,6 +118,7 @@ export const PROJECTS: Project[] = [
   {
     id: "online-blood-bank-management-system",
     title: "Online Blood Bank Management System",
+    hidden: true,
     tagline: "Blood donor and inventory management platform",
     description:
       "A PHP-based system for organizing blood donors, blood availability, and requests through one centralized platform.",
@@ -145,6 +146,7 @@ export const PROJECTS: Project[] = [
   {
     id: "online-appointment-management-system",
     title: "Online Appointment Management System",
+    hidden: true,
     tagline: "Online scheduling and appointment management",
     description:
       "A PHP application that makes it easier for users to schedule appointments and for administrators to manage them.",
@@ -305,6 +307,8 @@ export const PROJECTS: Project[] = [
     ],
   },
 ];
+
+export const VISIBLE_PROJECTS = PROJECTS.filter((project) => !project.hidden);
 
 export const SKILLS: SkillItem[] = [
   // Frontend

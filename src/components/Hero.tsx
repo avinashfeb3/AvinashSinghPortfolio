@@ -2,7 +2,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { PERSONAL_INFO, PROJECTS, STATS } from "../data/portfolio-data";
+import { PERSONAL_INFO, VISIBLE_PROJECTS, STATS } from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
 import {
   Mail,
@@ -117,7 +117,7 @@ export default function Hero({
       return { ...stat, value: yearsExperience };
     }
     if (stat.label === "Projects Completed") {
-      return { ...stat, value: PROJECTS.length };
+      return { ...stat, value: VISIBLE_PROJECTS.length };
     }
     return stat;
   });

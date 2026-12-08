@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROJECTS } from "../data/portfolio-data";
+import { VISIBLE_PROJECTS } from "../data/portfolio-data";
 import { Project } from "../types";
 import { playSound } from "../utils/audio";
 import ProjectModal from "./ProjectModal";
@@ -41,8 +41,8 @@ export default function Projects({ isMuted = false }: ProjectsProps) {
 
   const filteredProjects =
     activeFilter === "all"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeFilter);
+      ? VISIBLE_PROJECTS
+      : VISIBLE_PROJECTS.filter((p) => p.category === activeFilter);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
