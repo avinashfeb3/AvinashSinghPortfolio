@@ -3,7 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SKILLS } from "../data/portfolio-data";
+import {
+  SKILLS,
+} from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
 import {
   Code2,
@@ -12,6 +14,7 @@ import {
   Layers,
   Cpu,
   Cloud,
+  Sparkles,
 } from "lucide-react";
 
 if (typeof window !== "undefined") {
@@ -22,13 +25,20 @@ interface SkillsProps {
   isMuted?: boolean;
 }
 
-type CategoryType = "all" | "frontend" | "backend" | "devops" | "tools";
+type CategoryType =
+  | "all"
+  | "frontend"
+  | "backend"
+  | "devops"
+  | "tools"
+  | "ai";
 
 const CATEGORY_LABELS: Record<string, string> = {
   frontend: "Frontend",
   backend: "Backend",
   devops: "DevOps & Hosting",
   tools: "Tools & Testing",
+  ai: "AI-Assisted Development",
 };
 
 export default function Skills({ isMuted = false }: SkillsProps) {
@@ -42,6 +52,7 @@ export default function Skills({ isMuted = false }: SkillsProps) {
     { id: "backend", label: "Backend & Databases", icon: Database },
     { id: "devops", label: "DevOps & Hosting", icon: Cloud },
     { id: "tools", label: "Tools & Testing", icon: Wrench },
+    { id: "ai", label: "AI Tools", icon: Sparkles },
   ];
 
   const filteredSkills =
@@ -149,7 +160,9 @@ export default function Skills({ isMuted = false }: SkillsProps) {
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1 font-mono">
-                  <span>{CATEGORY_LABELS[skill.category] ?? skill.category}</span>
+                  <span>
+                    {CATEGORY_LABELS[skill.category] ?? skill.category}
+                  </span>
                 </div>
               </div>
 
@@ -163,7 +176,6 @@ export default function Skills({ isMuted = false }: SkillsProps) {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
