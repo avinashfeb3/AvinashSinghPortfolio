@@ -16,6 +16,7 @@ import {
   Layers,
   Cpu,
   Cloud,
+  Sparkles,
 } from "lucide-react";
 
 if (typeof window !== "undefined") {
@@ -26,7 +27,13 @@ interface SkillsProps {
   isMuted?: boolean;
 }
 
-type CategoryType = "all" | "frontend" | "backend" | "devops" | "tools";
+type CategoryType =
+  | "all"
+  | "frontend"
+  | "backend"
+  | "devops"
+  | "tools"
+  | "ai";
 
 const CATEGORY_LABELS: Record<string, string> = {
   frontend: "Frontend",
@@ -46,12 +53,15 @@ export default function Skills({ isMuted = false }: SkillsProps) {
     { id: "backend", label: "Backend & Databases", icon: Database },
     { id: "devops", label: "DevOps & Hosting", icon: Cloud },
     { id: "tools", label: "Tools & Testing", icon: Wrench },
+    { id: "ai", label: "AI Tools", icon: Sparkles },
   ];
 
   const filteredSkills =
     activeCategory === "all"
       ? SKILLS
-      : SKILLS.filter((s) => s.category === activeCategory);
+      : activeCategory === "ai"
+        ? []
+        : SKILLS.filter((s) => s.category === activeCategory);
 
   // GSAP animation on category switch or scroll
   useEffect(() => {
@@ -125,50 +135,56 @@ export default function Skills({ isMuted = false }: SkillsProps) {
         </div>
 
         {/* Skills Cards Grid */}
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"
-        >
-          {filteredSkills.map((skill) => (
-            <div
-              key={skill.name}
-              onMouseEnter={() => playSound("hover", isMuted)}
-              className="p-4 sm:p-5 rounded-2xl bg-slate-900/50 border border-white/[0.06] hover:border-cyan-500/40 backdrop-blur-md transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.4)] group flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-sm text-white group-hover:text-cyan-300 transition-colors">
-                      {skill.name}
-                    </span>
-                    {skill.featured && (
-                      <span className="px-1.5 py-0.5 text-[9px] font-mono rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                        Primary
+        {activeCategory !== "ai" && (
+          <div
+            ref={gridRef}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"
+          >
+            {filteredSkills.map((skill) => (
+              <div
+                key={skill.name}
+                onMouseEnter={() => playSound("hover", isMuted)}
+                className="p-4 sm:p-5 rounded-2xl bg-slate-900/50 border border-white/[0.06] hover:border-cyan-500/40 backdrop-blur-md transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.4)] group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-sm text-white group-hover:text-cyan-300 transition-colors">
+                        {skill.name}
                       </span>
-                    )}
+                      {skill.featured && (
+                        <span className="px-1.5 py-0.5 text-[9px] font-mono rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                          Primary
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs font-mono text-cyan-400 font-semibold">
+                      {skill.level}%
+                    </span>
                   </div>
-                  <span className="text-xs font-mono text-cyan-400 font-semibold">
-                    {skill.level}%
-                  </span>
+
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1 font-mono">
+                    <span>
+                      {CATEGORY_LABELS[skill.category] ?? skill.category}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1 font-mono">
-                  <span>{CATEGORY_LABELS[skill.category] ?? skill.category}</span>
+                {/* Progress Bar */}
+                <div className="mt-4 w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-sky-400 to-indigo-500 transition-all duration-700 ease-out"
+                    style={{ width: `${skill.level}%` }}
+                  />
                 </div>
               </div>
+            ))}
+          </div>
+        )}
 
-              {/* Progress Bar */}
-              <div className="mt-4 w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-sky-400 to-indigo-500 transition-all duration-700 ease-out"
-                  style={{ width: `${skill.level}%` }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {(activeCategory === "all" || activeCategory === "tools") && (
+        {(activeCategory === "all" ||
+          activeCategory === "tools" ||
+          activeCategory === "ai") && (
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
             {[
               {
