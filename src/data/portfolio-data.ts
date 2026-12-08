@@ -481,6 +481,24 @@ export const SKILLS: SkillItem[] = [
   },
 ];
 
+export const AI_ASSISTED_DEVELOPMENT_TOOLS = [
+  "ChatGPT",
+  "Claude",
+  "Google Antigravity",
+  "GitHub Copilot",
+];
+
+export const AI_DEVELOPMENT_CAPABILITIES = [
+  "AI-assisted code generation",
+  "Debugging",
+  "Code optimization",
+  "Refactoring",
+  "API development",
+  "SQL query generation",
+  "Documentation",
+  "Troubleshooting",
+];
+
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "samarth-egov-intern",

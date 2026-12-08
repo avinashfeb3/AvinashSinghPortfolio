@@ -3,7 +3,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SKILLS } from "../data/portfolio-data";
+import {
+  AI_ASSISTED_DEVELOPMENT_TOOLS,
+  AI_DEVELOPMENT_CAPABILITIES,
+  SKILLS,
+} from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
 import {
   Code2,
@@ -163,6 +167,40 @@ export default function Skills({ isMuted = false }: SkillsProps) {
             </div>
           ))}
         </div>
+
+        {(activeCategory === "all" || activeCategory === "tools") && (
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+            {[
+              {
+                title: "AI-Assisted Development Tools",
+                items: AI_ASSISTED_DEVELOPMENT_TOOLS,
+              },
+              {
+                title: "AI Development Capabilities",
+                items: AI_DEVELOPMENT_CAPABILITIES,
+              },
+            ].map((group) => (
+              <div
+                key={group.title}
+                className="p-5 sm:p-6 rounded-2xl bg-slate-900/50 border border-white/[0.06] backdrop-blur-md"
+              >
+                <h3 className="text-sm font-semibold text-white mb-4">
+                  {group.title}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs sm:text-sm"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
 
       </div>
     </section>
