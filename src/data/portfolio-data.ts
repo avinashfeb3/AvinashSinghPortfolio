@@ -479,24 +479,68 @@ export const SKILLS: SkillItem[] = [
     experience: "4 yrs",
     featured: true,
   },
-];
 
-export const AI_ASSISTED_DEVELOPMENT_TOOLS = [
-  "ChatGPT",
-  "Claude",
-  "Google Antigravity",
-  "GitHub Copilot",
-];
-
-export const AI_DEVELOPMENT_CAPABILITIES = [
-  "AI-assisted code generation",
-  "Debugging",
-  "Code optimization",
-  "Refactoring",
-  "API development",
-  "SQL query generation",
-  "Documentation",
-  "Troubleshooting",
+  // AI-Assisted Development
+  {
+    name: "ChatGPT",
+    level: 85,
+    category: "ai",
+  },
+  {
+    name: "Claude",
+    level: 85,
+    category: "ai",
+  },
+  {
+    name: "Google Antigravity",
+    level: 75,
+    category: "ai",
+  },
+  {
+    name: "GitHub Copilot",
+    level: 85,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted Code Generation",
+    level: 90,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted Debugging",
+    level: 85,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted Code Optimization",
+    level: 85,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted Refactoring",
+    level: 85,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted API Development",
+    level: 80,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted SQL Query Generation",
+    level: 80,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted Documentation",
+    level: 85,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted Troubleshooting",
+    level: 85,
+    category: "ai",
+  },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [

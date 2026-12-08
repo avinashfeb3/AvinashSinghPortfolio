@@ -20,8 +20,8 @@ export interface SkillItem {
   name: string;
   level: number; // 0 - 100
   iconName?: string;
-  category: "frontend" | "backend" | "devops" | "tools";
-  experience: string;
+  category: "frontend" | "backend" | "devops" | "tools" | "ai";
+  experience?: string;
   featured?: boolean;
 }
 
