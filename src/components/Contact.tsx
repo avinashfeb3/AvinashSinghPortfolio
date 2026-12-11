@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PERSONAL_INFO } from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
 import {
@@ -19,12 +21,21 @@ import {
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 interface ContactProps {
   initialService?: string;
   isMuted?: boolean;
 }
 
 export default function Contact({ isMuted = false }: ContactProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const secondaryRef = useRef<HTMLDivElement>(null);
+  const bannerRef = useRef<HTMLDivElement>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
@@ -49,6 +60,34 @@ export default function Contact({ isMuted = false }: ContactProps) {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      gsap.from(headerRef.current, {
+        scrollTrigger: { trigger: headerRef.current, start: "top 85%", once: true },
+        y: 24, autoAlpha: 0, duration: 0.6, ease: "power2.out",
+      });
+      if (cardsRef.current) {
+        gsap.from(cardsRef.current.children, {
+          scrollTrigger: { trigger: cardsRef.current, start: "top 85%", once: true },
+          y: 28, autoAlpha: 0, duration: 0.6, stagger: 0.12, ease: "power2.out",
+        });
+      }
+      if (secondaryRef.current) {
+        gsap.from(secondaryRef.current.children, {
+          scrollTrigger: { trigger: secondaryRef.current, start: "top 90%", once: true },
+          y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.08, ease: "power2.out",
+        });
+      }
+      gsap.from(bannerRef.current, {
+        scrollTrigger: { trigger: bannerRef.current, start: "top 92%", once: true },
+        y: 18, autoAlpha: 0, duration: 0.5, ease: "power2.out",
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("avinashfeb03@gmail.com");
     setCopiedEmail(true);
@@ -65,8 +104,9 @@ export default function Contact({ isMuted = false }: ContactProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-950/60"
+      className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-950/60"
     >
       {/* Background ambient light */}
       <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-cyan-600/5 blur-[160px] rounded-full pointer-events-none" />
@@ -74,7 +114,7 @@ export default function Contact({ isMuted = false }: ContactProps) {
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+        <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-mono text-xs tracking-wider uppercase mb-4">
             <MessageCircle className="w-3.5 h-3.5" />
             <span>06 // Direct Contact</span>
@@ -89,7 +129,7 @@ export default function Contact({ isMuted = false }: ContactProps) {
         </div>
 
         {/* Primary Contact Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-10">
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-6">
           {/* Phone Card */}
           <div
             onMouseEnter={() => playSound("hover", isMuted)}
@@ -204,44 +244,8 @@ export default function Contact({ isMuted = false }: ContactProps) {
           </div>
         </div>
 
-        {/* Secondary Info Grid: WhatsApp, Location, Timezone, Socials */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {/* WhatsApp Card */}
-          <a
-            href="https://wa.me/918595196640"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playSound("click", isMuted)}
-            className="p-5 rounded-2xl bg-slate-900/50 border border-white/[0.08] hover:border-emerald-500/40 backdrop-blur-md transition-all flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
-                <MessageCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-mono uppercase text-slate-400">WhatsApp Chat</span>
-                <p className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
-                  +91 8595196640
-                </p>
-              </div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
-          </a>
-
-          {/* Location Card */}
-          <div className="p-5 rounded-2xl bg-slate-900/50 border border-white/[0.08] backdrop-blur-md flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-[11px] font-mono uppercase text-slate-400">Location</span>
-              <p className="text-sm font-semibold text-white">Delhi, India</p>
-            </div>
-          </div>
-        </div>
-
         {/* Quick Social & Resume Access Banner */}
-        <div className="mt-8 p-6 rounded-3xl bg-slate-900/40 border border-white/[0.06] backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div ref={bannerRef} className="mt-6 p-5 sm:p-6 rounded-3xl bg-slate-900/40 border border-white/[0.06] backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
             <h4 className="text-sm font-bold text-white flex items-center justify-center sm:justify-start gap-2">
               <Sparkles className="w-4 h-4 text-cyan-400" />

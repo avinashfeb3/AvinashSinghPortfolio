@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PERSONAL_INFO } from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
 import {
@@ -9,11 +11,17 @@ import {
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 interface FooterProps {
   isMuted?: boolean;
 }
 
 export default function Footer({ isMuted = false }: FooterProps) {
+  const footerRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
@@ -24,6 +32,18 @@ export default function Footer({ isMuted = false }: FooterProps) {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!contentRef.current) return;
+      gsap.from(Array.from(contentRef.current.children), {
+        scrollTrigger: { trigger: footerRef.current, start: "top 90%", once: true },
+        y: 20, autoAlpha: 0, duration: 0.55, stagger: 0.1, ease: "power2.out",
+      });
+    }, footerRef);
+    return () => ctx.revert();
   }, []);
 
   const scrollToTop = () => {
@@ -48,12 +68,12 @@ export default function Footer({ isMuted = false }: FooterProps) {
         </button>
       )}
 
-      <footer className="relative border-t border-white/[0.08] bg-[#07080c] py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      <div className="max-w-7xl mx-auto flex flex-col items-center">
+      <footer ref={footerRef} className="relative border-t border-white/[0.08] bg-[#07080c] py-10 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div ref={contentRef} className="max-w-7xl mx-auto flex flex-col items-center">
 
 
         {/* Brand & Socials Grid */}
-        <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6 pb-12 border-b border-white/[0.06]">
+        <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/[0.06]">
           {/* Logo & Info */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <div className="flex items-center gap-2.5">
@@ -103,7 +123,7 @@ export default function Footer({ isMuted = false }: FooterProps) {
         </div>
 
         {/* Bottom Credits */}
-        <div className="w-full pt-8 flex flex-col items-center justify-center text-xs text-slate-500 font-mono font-semibold gap-4 text-center">
+        <div className="w-full pt-6 flex flex-col items-center justify-center text-xs text-slate-500 font-mono font-semibold gap-2 text-center">
           <p suppressHydrationWarning>© {currentYear} Avinash Singh. All rights reserved.</p>
         </div>
       </div>
