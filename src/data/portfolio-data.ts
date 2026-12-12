@@ -502,6 +502,16 @@ export const SKILLS: SkillItem[] = [
     category: "ai",
   },
   {
+    name: "Cursor",
+    level: 85,
+    category: "ai",
+  },
+  {
+    name: "AI-Assisted Development",
+    level: 88,
+    category: "ai",
+  },
+  {
     name: "AI-Assisted Code Generation",
     level: 90,
     category: "ai",
@@ -540,6 +550,31 @@ export const SKILLS: SkillItem[] = [
     name: "AI-Assisted Troubleshooting",
     level: 85,
     category: "ai",
+  },
+];
+
+// Resume-only skill groups, in a safe order for ATS parsing. AI entries are
+// pulled from SKILLS so the resume always matches the main skills section.
+export const RESUME_SKILL_GROUPS: { label: string; items: string[] }[] = [
+  {
+    label: "Frontend",
+    items: SKILLS.filter((s) => s.category === "frontend").map((s) => s.name),
+  },
+  {
+    label: "Backend",
+    items: SKILLS.filter((s) => s.category === "backend").map((s) => s.name),
+  },
+  {
+    label: "DevOps & Hosting",
+    items: SKILLS.filter((s) => s.category === "devops").map((s) => s.name),
+  },
+  {
+    label: "Tools & Testing",
+    items: SKILLS.filter((s) => s.category === "tools").map((s) => s.name),
+  },
+  {
+    label: "AI Tools & AI-Assisted Development",
+    items: SKILLS.filter((s) => s.category === "ai").map((s) => s.name),
   },
 ];
 
@@ -804,7 +839,7 @@ export const SERVICES: ServiceItem[] = [
 
 export const RESUME_DATA = {
   summary:
-    "Software Developer with experience building responsive websites, React interfaces, PHP and Laravel applications, API integrations, database-driven systems, testing, debugging, and business dashboards.",
+    "Software Developer with experience building responsive websites, React interfaces, PHP and Laravel applications, API integrations, database-driven systems, testing, debugging, and business dashboards. Experienced in using AI tools (ChatGPT, Claude, GitHub Copilot, Cursor) for AI-assisted code generation, debugging, optimization, refactoring, documentation, and troubleshooting.",
   education: [
     {
       degree: "MCA",

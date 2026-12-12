@@ -2,28 +2,17 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PERSONAL_INFO } from "../data/portfolio-data";
 import { playSound } from "../utils/audio";
 import {
   Phone,
   Mail,
-  MapPin,
-  Clock,
   Copy,
   Check,
   MessageCircle,
-  ExternalLink,
   Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Calendar,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 interface ContactProps {
   initialService?: string;
@@ -34,58 +23,57 @@ export default function Contact({ isMuted = false }: ContactProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
-  const secondaryRef = useRef<HTMLDivElement>(null);
   const bannerRef = useRef<HTMLDivElement>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [currentTime, setCurrentTime] = useState("");
-  const [isMounted, setIsMounted] = useState(false);
 
+  // Reveal the section as it approaches the viewport. An IntersectionObserver
+  // is used instead of scroll-position triggers because those can leave the
+  // section hidden when the layout above it shifts after the first paint
+  // (fonts/images loading), which made this section appear late on load.
   useEffect(() => {
-    setIsMounted(true);
-    const updateTime = () => {
-      const now = new Date();
-      const istTime = now.toLocaleTimeString("en-US", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true,
-      });
-      setCurrentTime(istTime);
-    };
+    const targets = [headerRef.current, cardsRef.current, bannerRef.current].filter(
+      (el): el is HTMLDivElement => Boolean(el)
+    );
+    if (!targets.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    updateTime();
-    const timer = setInterval(updateTime, 1000);
-    return () => clearInterval(timer);
-  }, []);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const el = entry.target as HTMLDivElement;
+          const children =
+            el === cardsRef.current ? Array.from(el.children) : [el];
 
-      gsap.from(headerRef.current, {
-        scrollTrigger: { trigger: headerRef.current, start: "top 85%", once: true },
-        y: 24, autoAlpha: 0, duration: 0.6, ease: "power2.out",
-      });
-      if (cardsRef.current) {
-        gsap.from(cardsRef.current.children, {
-          scrollTrigger: { trigger: cardsRef.current, start: "top 85%", once: true },
-          y: 28, autoAlpha: 0, duration: 0.6, stagger: 0.12, ease: "power2.out",
+          gsap.fromTo(
+            children,
+            { y: 26, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.55,
+              stagger: 0.1,
+              ease: "power2.out",
+            }
+          );
         });
-      }
-      if (secondaryRef.current) {
-        gsap.from(secondaryRef.current.children, {
-          scrollTrigger: { trigger: secondaryRef.current, start: "top 90%", once: true },
-          y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.08, ease: "power2.out",
-        });
-      }
-      gsap.from(bannerRef.current, {
-        scrollTrigger: { trigger: bannerRef.current, start: "top 92%", once: true },
-        y: 18, autoAlpha: 0, duration: 0.5, ease: "power2.out",
-      });
-    }, sectionRef);
-    return () => ctx.revert();
+      },
+      { threshold: 0, rootMargin: "0px 0px 160px 0px" }
+    );
+
+    // Skip the animation for anything already on screen (e.g. loading #contact
+    // directly) so content is never briefly hidden.
+    targets.forEach((target) => {
+      const rect = target.getBoundingClientRect();
+      const alreadyVisible =
+        rect.top < window.innerHeight + 160 && rect.bottom > 0;
+      if (!alreadyVisible) observer.observe(target);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const handleCopyEmail = () => {
