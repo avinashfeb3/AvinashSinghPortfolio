@@ -108,7 +108,7 @@ export default function Contact({ isMuted = false }: ContactProps) {
             <span>06 // Direct Contact</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-            Let's Start a <span className="text-gradient-cyan">Conversation</span>
+            Let&apos;s Start a <span className="text-gradient-cyan">Conversation</span>
           </h2>
           <p className="mt-4 text-slate-400 text-sm sm:text-base font-light">
             I am actively looking for web development opportunities and ready to join your team.
