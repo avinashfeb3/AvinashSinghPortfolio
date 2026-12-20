@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 const siteUrl = "https://avinashsingh.vercel.app";
@@ -119,6 +120,11 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <Script
+          src="https://smartai-chatbot.vercel.app/widget.js"
+          data-site-id="avinash-portfolio"
+          strategy="afterInteractive"
         />
         {children}
       </body>
