@@ -15,6 +15,8 @@ import {
   ArrowRight,
   CheckCircle2,
   Wrench,
+  Bot,
+  MessageSquare,
 } from "lucide-react";
 
 if (typeof window !== "undefined") {
@@ -69,6 +71,10 @@ export default function Services({ onSelectService, isMuted = false }: ServicesP
         return <Component className="w-6 h-6 text-blue-400" />;
       case "Cpu":
         return <Cpu className="w-6 h-6 text-rose-400" />;
+      case "Bot":
+        return <Bot className="w-6 h-6 text-violet-400" />;
+      case "MessageSquare":
+        return <MessageSquare className="w-6 h-6 text-emerald-400" />;
       default:
         return <Wrench className="w-6 h-6 text-cyan-400" />;
     }

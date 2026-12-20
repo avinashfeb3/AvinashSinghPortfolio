@@ -835,6 +835,36 @@ export const SERVICES: ServiceItem[] = [
     gradient: "from-cyan-500/20 via-blue-500/10 to-transparent",
     borderHover: "hover:border-cyan-400/50",
   },
+  {
+    id: "ai-agents",
+    title: "AI Agents",
+    description:
+      "Building intelligent autonomous AI agents that automate workflows, make decisions, and connect your tools and data.",
+    icon: "Bot",
+    deliverables: [
+      "Custom autonomous AI agents",
+      "Workflow and task automation",
+      "API and tool integrations",
+      "Guardrails and monitoring",
+    ],
+    gradient: "from-violet-500/20 via-indigo-500/10 to-transparent",
+    borderHover: "hover:border-violet-400/50",
+  },
+  {
+    id: "ai-chatbot-development",
+    title: "AI Chatbot Development",
+    description:
+      "Creating smart, context-aware chatbots for customer support, lead generation, and 24/7 user engagement.",
+    icon: "MessageSquare",
+    deliverables: [
+      "Custom AI chatbot development",
+      "Knowledge-base and RAG integration",
+      "Multi-channel website widgets",
+      "Analytics and conversation tuning",
+    ],
+    gradient: "from-emerald-500/20 via-cyan-500/10 to-transparent",
+    borderHover: "hover:border-cyan-400/50",
+  },
 ];
 
 export const RESUME_DATA = {
