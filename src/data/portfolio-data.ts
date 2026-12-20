@@ -89,6 +89,34 @@ export const PILLARS = [
 
 export const PROJECTS: Project[] = [
   {
+    id: "smart-ai-chatbot",
+    title: "Smart AI Chatbot",
+    tagline: "AI-powered website chatbot widget",
+    description:
+      "An embeddable AI chatbot widget that lets businesses add an intelligent, context-aware assistant to any website with a single script tag.",
+    longDescription:
+      "Smart AI Chatbot is a production-ready AI assistant delivered as a lightweight embeddable widget. Website owners configure a site ID and instantly get a conversational chatbot capable of answering visitor questions, capturing leads, and providing 24/7 support without writing backend code.",
+    category: "next",
+    tags: ["Next Js", "React Js", "AI Chatbot", "Vercel"],
+    features: [
+      "Embeddable one-line script widget",
+      "Site-based configuration with data-site-id",
+      "AI-powered conversational responses",
+      "Works across any website or framework",
+    ],
+    metrics: [{ label: "Category", value: "Next JS" }],
+    demoUrl: "https://smartai-chatbot.vercel.app",
+    githubUrl: "https://smartai-chatbot.vercel.app",
+    featured: true,
+    accentColor: "#a855f7",
+    architecture: [
+      "Next.js application deployed on Vercel",
+      "Standalone widget.js embed script",
+      "Multi-site configuration via site ID",
+      "AI chat engine for real-time responses",
+    ],
+  },
+  {
     id: "online-travel-agency",
     title: "Online Travel Agency",
     tagline: "Travel booking and tour management website",
